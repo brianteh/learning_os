@@ -1,0 +1,3 @@
+the truncate -s 1440k main.img is to resize or constraint the main.img to be 1440kilobyte
+
+https://stanislavs.org/helppc/int_13.html--> all (int 13h) bios interrupt guide
