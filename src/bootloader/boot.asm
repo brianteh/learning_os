@@ -54,10 +54,8 @@ main:
     mov bx, 0x7E00 ; data should be after the bootloader, afetr 0x7c00+512bytes 
     call disk_read
 
-    mov si, msg_read_success
-    call print
-
-    HLT ;will stop after receiving an interrupt, if not
+    JMP .halt
+    ;HLT ;will stop after receiving an interrupt, if not
     ;halt will run
 .halt:
     cli ;disable interrupts, this way CPU can't get out of 'halt' state 
@@ -122,13 +120,13 @@ disk_read:
 
     push ax ;save regs that will be modified
     push bx
-    push cx
+    push cx ;temporarily saved the number of sectors to read in CL
     push dx
     push di
 
 
 
-    push cx ;temporarily saved the number of sectors to read in CL
+    
     call lba_to_chs
     pop ax ;al number of sectors to read
 
@@ -157,7 +155,11 @@ done_read:
     pop cx
     pop bx
     pop ax ;pop values back from stack
-    
+
+    mov si, msg_read_success
+    call print
+    ret
+
 ; Reset disk controller
 ;param:
 ; - dl: drive number
